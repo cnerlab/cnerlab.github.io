@@ -2,40 +2,41 @@
 
 Official website for the **Computational Neuroscience and Engineering Research Laboratory (CNERLab@BMSIT)**, Department of Electronics and Communication Engineering, BMS Institute of Technology and Management (BMSIT&M), Bengaluru.
 
-Live URL: `https://cnerlab.github.io`
+- **Live Website:** https://cnerlab.github.io
+- **Auto-Deploy:** Every push/commit to `main` automatically builds and publishes to GitHub Pages via `.github/workflows/deploy.yml` (~45 seconds).
 
 ---
 
-## Pages
+## Easiest Ways to Edit & Publish Live
 
-- **About (`/`)**: Lab overview, real-lab photo gallery, fundamental & applied research focus, core objectives, institutional & VGST grant recognition, and contact details (Room A220).
-- **Research (`/research`)**: End-to-end 4-stage methodology pipeline and core research thrusts (BCI, Seizure & Rare Event Prediction, Brain-to-Text, Embedded Neurotechnology).
-- **Projects (`/projects`)**: Funded grants, submitted proposals, and filterable open student research problem statements.
-- **Publications (`/publications`)**: Searchable, filterable publication archive with one-click BibTeX copy modal and Google Scholar link.
-- **Facilities (`/facilities`)**: Showcase of EEG acquisition systems (Mitsar/SmartBCI, OpenBCI), dedicated recording room, GPU workstations, ESD SMD soldering workbench, and edge-AI platforms.
-- **Team (`/team`)**: Laboratory leadership, members, and academic collaborators.
+### 1. Edit in Antigravity IDE or VS Code (Recommended)
+1. Clone this repo once to a fast local folder (outside Google Drive, e.g. `~/Projects/cnerlab.github.io`):
+   ```bash
+   git clone https://github.com/cnerlab/cnerlab.github.io.git
+   cd cnerlab.github.io
+   npm install
+   ```
+2. Open the folder in **Antigravity IDE** or **VS Code**.
+3. Run `npm run dev` to preview live changes at `http://localhost:3000`.
+4. Edit **`src/data/labData.ts`** (or any page in `src/pages/public/`).
+5. Commit and push to `main` — GitHub Actions publishes automatically to https://cnerlab.github.io.
+
+### 2. Quick Edits Directly on GitHub.com (No IDE Needed)
+1. Open `src/data/labData.ts` on GitHub.com and click the **Edit (pencil)** icon (or press `.` to open GitHub's web editor).
+2. Update text, add a team member, collaborator, project, or publication.
+3. Click **Commit changes** to `main` — the live website updates automatically in ~45 seconds.
 
 ---
 
-## How to Update Content
+## Where Content Lives
 
-All website content is centralized in **`src/data/labData.ts`**:
+All structured content is in **`src/data/labData.ts`**:
+- `LAB_INFO` — Lab overview, Room A220 address, objectives, email (`cnerlab@gmail.com`).
+- `LAB_GALLERY` — Homepage lab photo carousel.
+- `RESEARCH_THEMES` & `LAB_WORKFLOW_STAGES` — Research page content.
+- `LAB_PROJECTS` & `STUDENT_TOPICS` — Funded grants, proposals, and student problem statements.
+- `PUBLICATIONS_DATA` — Publications archive with BibTeX citations.
+- `LAB_FACILITIES` — Equipment & lab infrastructure cards.
+- `TEAM_MEMBERS` & `COLLABORATORS` — Leadership, mentors, students, and faculty collaborators.
 
-- **Add a Team Member:** Append an object to `TEAM_MEMBERS` (and optionally place their photo in `public/images/`). Category filter tabs appear automatically once multiple categories exist.
-- **Add a Publication:** Append an object to `PUBLICATIONS_DATA` (with BibTeX string and optional DOI/URL).
-- **Add a Project or Grant:** Append an object to `LAB_PROJECTS` (or update `status` from `'Proposal Submitted'` to `'Funded'`).
-- **Add Lab Photos:** Drop optimized images into `public/images/` and add an entry to `LAB_GALLERY`.
-
----
-
-## Local Development & Build
-
-```bash
-npm install
-npm run dev      # Local preview at http://localhost:3000
-npm run build    # Type-checks and outputs production static site to dist/
-```
-
-## Deploying to `cnerlab.github.io`
-
-The production output in `dist/` is a pure static site (including `404.html` and `.nojekyll` for GitHub Pages SPA routing). Deploy by pushing `dist/` to the `cnerlab/cnerlab.github.io` repository (or via GitHub Actions).
+Place new images in **`public/images/`** and reference them as `'/images/your-photo.jpg'`.
