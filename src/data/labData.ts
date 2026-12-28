@@ -570,39 +570,32 @@ export const TEAM_MEMBERS: TeamMember[] = [
 // FACULTY COLLABORATORS
 // ============================================================================
 export const COLLABORATORS: Collaborator[] = [
-// {
-//    id: 'collab-sumati',
-//    name: 'Dr. Sumati Thareja',
-//    role: 'Faculty Collaborator',
-//    affiliation: 'Dept. of Mathematics, BMS Institute of Technology & Management',
-//    area: 'Applied Mathematics, Optimal Transport & Mathematical Signal Analysis',
-//  },
   {
     id: 'collab-hanumantharaju',
     name: 'Dr. M C Hanumantharaju',
-    role: 'Faculty Collaborator (Professor)',
+//    role: 'Faculty Collaborator (Professor)',
     affiliation: 'Dept. of ECE, BMS Institute of Technology & Management',
     area: 'ASIC/FPGA Image Processing, RTL Design, Computer Vision & Digital IC Synthesis',
   },
   {
     id: 'collab-sowmyashree',
     name: 'Dr. Sowmyashree M S',
-    role: 'Faculty Collaborator (Associate Professor)',
+//    role: 'Faculty Collaborator (Associate Professor)',
     affiliation: 'Dept. of ECE, BMS Institute of Technology & Management',
     area: 'Brain–Computer Interfaces (BCI), VLSI & Embedded Systems, Wireless Sensors',
   },
   {
     id: 'collab-thyagraj',
     name: 'Dr. Thyagraj T',
-    role: 'Faculty Collaborator (Assistant Professor)',
+//    role: 'Faculty Collaborator (Assistant Professor)',
     affiliation: 'Dept. of ECE, BMS Institute of Technology & Management',
     area: 'Artificial Intelligence, Quantum Computing & Antenna Design',
   },
-  {
-    id: 'collab-chandraprabha',
-    name: 'Prof. Chandra Prabha R',
-    role: 'Faculty Collaborator (Assistant Professor)',
-    affiliation: 'Dept. of ECE, BMS Institute of Technology & Management',
-    area: 'Machine Learning & Deep Learning',
+ {
+    id: 'collab-sumati',
+    name: 'Dr. Sumati Thareja',
+    role: 'Faculty Collaborator',
+    affiliation: 'Dept. of Mathematics, BMS Institute of Technology & Management',
+    area: 'Applied Mathematics, Optimal Transport & Mathematical Signal Analysis',
   },
 ];
