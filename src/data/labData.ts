@@ -211,8 +211,6 @@ export const LAB_PROJECTS: LabProject[] = [
     id: 'proj-vgst-bci',
     title: 'An Adaptive Motor Imagery-Based Brain–Computer Interface',
     funder: 'Vision Group on Science and Technology (VGST), KSTePS, Government of Karnataka',
-    amount: '₹40 Lakhs',
-    status: 'Funded',
     year: '2023 – Present',
     investigators: ['Dr. Saneesh Cleatus T', 'Dr. Thejaswini S'],
     summary:
@@ -572,13 +570,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
 // FACULTY COLLABORATORS
 // ============================================================================
 export const COLLABORATORS: Collaborator[] = [
-  {
-    id: 'collab-sumati',
-    name: 'Dr. Sumati Thareja',
-    role: 'Faculty Collaborator',
-    affiliation: 'Dept. of Mathematics, BMS Institute of Technology & Management',
-    area: 'Applied Mathematics, Optimal Transport & Mathematical Signal Analysis',
-  },
+// {
+//    id: 'collab-sumati',
+//    name: 'Dr. Sumati Thareja',
+//    role: 'Faculty Collaborator',
+//    affiliation: 'Dept. of Mathematics, BMS Institute of Technology & Management',
+//    area: 'Applied Mathematics, Optimal Transport & Mathematical Signal Analysis',
+//  },
   {
     id: 'collab-hanumantharaju',
     name: 'Dr. M C Hanumantharaju',
