@@ -208,16 +208,22 @@ export const TeamPage: React.FC = () => {
               key={collab.id}
               className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2"
             >
-              <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                {collab.role}
-              </span>
+              {collab.role && (
+                <span className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  {collab.role}
+                </span>
+              )}
               <h3 className="font-bold text-base text-slate-900 dark:text-white">{collab.name}</h3>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                {collab.affiliation}
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 pt-1 leading-relaxed">
-                {collab.area}
-              </p>
+              {collab.affiliation && (
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {collab.affiliation}
+                </p>
+              )}
+              {collab.area && (
+                <p className="text-xs text-slate-500 dark:text-slate-400 pt-1 leading-relaxed">
+                  {collab.area}
+                </p>
+              )}
             </div>
           ))}
         </div>

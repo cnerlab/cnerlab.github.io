@@ -49,14 +49,14 @@ export interface WorkflowStage {
 export interface LabProject {
   id: string;
   title: string;
-  funder: string;
+  funder?: string;
   amount?: string;
-  status: 'Funded' | 'Proposal Submitted' | 'Ongoing' | 'Completed';
-  year: string;
+  status?: 'Funded' | 'Proposal Submitted' | 'Ongoing' | 'Completed';
+  year?: string;
   investigators: string[];
   collaborators?: string[];
   summary: string;
-  tags: string[];
+  tags?: string[];
 }
 
 export interface StudentTopic {
@@ -109,7 +109,7 @@ export interface TeamMember {
 export interface Collaborator {
   id: string;
   name: string;
-  role: string;
-  affiliation: string;
-  area: string;
+  role?: string;
+  affiliation?: string;
+  area?: string;
 }

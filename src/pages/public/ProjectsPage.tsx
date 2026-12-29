@@ -52,23 +52,29 @@ export const ProjectsPage: React.FC = () => {
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
                 <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider ${
-                        proj.status === 'Funded'
-                          ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300'
-                      }`}
-                    >
-                      {proj.status}
-                    </span>
-                    {proj.amount && (
-                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50">
-                        {proj.amount}
-                      </span>
-                    )}
-                    <span className="text-[11px] font-mono text-slate-400">{proj.year}</span>
-                  </div>
+                  {(proj.status || proj.amount || proj.year) && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {proj.status && (
+                        <span
+                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider ${
+                            proj.status === 'Funded'
+                              ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                              : 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300'
+                          }`}
+                        >
+                          {proj.status}
+                        </span>
+                      )}
+                      {proj.amount && (
+                        <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50">
+                          {proj.amount}
+                        </span>
+                      )}
+                      {proj.year && (
+                        <span className="text-[11px] font-mono text-slate-400">{proj.year}</span>
+                      )}
+                    </div>
+                  )}
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                     {proj.title}
                   </h3>
@@ -106,16 +112,18 @@ export const ProjectsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {proj.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
+              {proj.tags && proj.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {proj.tags.map((tag, i) => (
+                    <span
+                      key={i}
+                      className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
